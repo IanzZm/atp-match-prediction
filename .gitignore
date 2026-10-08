@@ -1,0 +1,15 @@
+# Dados: só o gold v3 comprimido (entrada do pipeline) é versionado.
+data/bronze/
+data/silver/
+data/gold/*
+!data/gold/partidas_gold_v3.csv.gz
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.pytest_cache/
+
+# Anotações pessoais de estudo (remova esta linha se quiser publicá-las)
+PLANO_PROJETO_TENIS.md
