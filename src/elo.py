@@ -46,8 +46,12 @@ def ordenar_cronologicamente(df: pd.DataFrame) -> pd.DataFrame:
     return df.sort_values("data", kind="stable").reset_index(drop=True)
 
 
-def calcular_elo(df: pd.DataFrame) -> pd.DataFrame:
-    """Adiciona jogador_1_elo_pre, jogador_2_elo_pre e diferenca_elo (Elo ANTES de cada partida)."""
+def calcular_elo(df: pd.DataFrame, devolver_estado: bool = False):
+    """Adiciona jogador_1_elo_pre, jogador_2_elo_pre e diferenca_elo (Elo ANTES de cada partida).
+
+    Com devolver_estado=True devolve também o estado final: (df, elo_atual, partidas_jogadas) —
+    o Elo de cada jogador DEPOIS da última partida, que é o que a API usa para prever.  # NOVO
+    """
     df = ordenar_cronologicamente(df)
     referencia, pontos_base = constantes_de_estreia(df)
 
@@ -64,7 +68,6 @@ def calcular_elo(df: pd.DataFrame) -> pd.DataFrame:
                 elo_atual[jogador] = elo_inicial(pontos_base if np.isnan(pontos) else pontos, referencia)
         elo_w, elo_l = elo_atual[w], elo_atual[l]
 
-       
         if jogador_1[i] == w:
             elo_j1.append(elo_w); elo_j2.append(elo_l)
         else:
@@ -79,4 +82,6 @@ def calcular_elo(df: pd.DataFrame) -> pd.DataFrame:
     df["jogador_1_elo_pre"] = elo_j1
     df["jogador_2_elo_pre"] = elo_j2
     df["diferenca_elo"] = df["jogador_1_elo_pre"] - df["jogador_2_elo_pre"]
+    if devolver_estado:  # NOVO
+        return df, elo_atual, partidas_jogadas
     return df

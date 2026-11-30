@@ -11,5 +11,14 @@ __pycache__/
 .venv/
 .pytest_cache/
 
+# MLflow (registros locais dos experimentos)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Dagster (histórico local das execuções)
+.dagster/
+.tmp_dagster_home_*/
+
 # Anotações pessoais de estudo (remova esta linha se quiser publicá-las)
 PLANO_PROJETO_TENIS.md

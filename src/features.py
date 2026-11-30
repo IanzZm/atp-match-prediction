@@ -4,6 +4,10 @@ import pandas as pd
 
 COLUNAS_ELO = ["jogador_1_elo_pre", "jogador_2_elo_pre", "diferenca_elo"]
 COLUNAS_IDADE = ["jogador_1_idade", "jogador_2_idade", "diferenca_idade"]
+# NOVO: versão enxuta (12 features) — só ranking, Elo, idade e superfície, sem as médias de saque.
+# Mais fácil de usar na previsão por nome: não precisa guardar o histórico de saque de cada jogador.
+COLUNAS_ENXUTAS = (["jogador_1_rank", "jogador_2_rank", "diferenca_rank"] + COLUNAS_ELO + COLUNAS_IDADE
+                   + ["surface_Clay", "surface_Grass", "surface_Hard"])
 
 
 def adicionar_idade(df: pd.DataFrame) -> pd.DataFrame:
